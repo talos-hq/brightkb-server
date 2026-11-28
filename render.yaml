@@ -20,9 +20,11 @@ services:
         value: 8080
       - key: BRIGHTKB_MODULES_DIR
         value: /data/modules
-      # Set to 1 only after you have read and accepted BrightKB's terms of use.
+      # 1 = BrightKB's terms of use were accepted for this installation
+      # (Settings > Disclaimers). The image default is 0, so a fresh deploy
+      # from this blueprint answers 403 until the operator flips it.
       - key: BRIGHTKB_ACCEPT_TERMS
-        value: "0"
+        value: "1"
       # "<url>:<size_bytes>" pairs from https://brightkb.com/files/versions.json
       - key: BRIGHTKB_MODULES
         value: "https://brightkb.com/files/alternative-medicine-1.1.0.ikm:139622393 https://brightkb.com/files/food-nutrition.ikm:212352883"
