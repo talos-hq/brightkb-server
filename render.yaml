@@ -1,0 +1,32 @@
+# Render Blueprint for the BrightKB server (https://brightkb.com) — one Docker
+# web service with a persistent disk that holds the knowledge modules.
+#
+# Deploy with:  render blueprints create --file render.yaml   (or the dashboard)
+# The disk is what makes this work: the .ikm modules are ~350 MB and the search
+# index is built next to them, so they must survive deploys.
+services:
+  - type: web
+    name: brightkb
+    runtime: docker
+    plan: standard
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /v1/models
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: WEB_PORT
+        value: 8080
+      - key: BRIGHTKB_MODULES_DIR
+        value: /data/modules
+      # Set to 1 only after you have read and accepted BrightKB's terms of use.
+      - key: BRIGHTKB_ACCEPT_TERMS
+        value: "0"
+      # "<url>:<size_bytes>" pairs from https://brightkb.com/files/versions.json
+      - key: BRIGHTKB_MODULES
+        value: "https://brightkb.com/files/alternative-medicine-1.1.0.ikm:139622393 https://brightkb.com/files/food-nutrition.ikm:212352883"
+    disk:
+      name: brightkb-data
+      mountPath: /data
+      sizeGB: 5
